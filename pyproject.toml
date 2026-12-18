@@ -1,0 +1,64 @@
+[project]
+name = "translator-bot"
+version = "0.1.0"
+description = "Parallel GPU-accelerated translator bot for CommonRoom (Bot API v2 + CTranslate2)"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.15"
+keywords = ["commonroom", "bot", "translation", "ctranslate2", "nllb", "cuda"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: GPU :: NVIDIA CUDA :: 12",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Communications :: Chat",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "ctranslate2>=4.9.0",
+    "transformers>=5.0.0",
+    "sentencepiece>=0.2.3",
+    "httpx>=0.29.0",
+    "websockets>=17.0",
+    "lingua-language-detector>=2.2.0",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "nvidia-cublas-cu12>=12.9.0; sys_platform == 'linux' or sys_platform == 'win32'",
+    "nvidia-cudnn-cu12>=9.20.0; sys_platform == 'linux' or sys_platform == 'win32'",
+]
+convert = [
+    "torch>=2.6.0",
+    "accelerate>=1.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.0",
+    "pytest-asyncio>=1.5.0",
+]
+
+[project.scripts]
+bot = "translator_bot.main:cli"
+translator-bot = "translator_bot.main:cli"
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/translator_bot"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
